@@ -1,6 +1,6 @@
 # The demo's config: the hosted canFam4 assembly, gene search and RefSeq genes,
 # with every relative uri made absolute, plus the Panagram tracks.
-#   config.py canFam4.hub.json
+#   config.py canFam4.hub.json <data url> <plugin url>
 import json
 import sys
 
@@ -23,7 +23,7 @@ def absolute(node):
 
 
 def panagram(track_id, name, adapter_type, step, track_type, extra=None):
-    adapter = {"type": adapter_type, "uri": "dogs", "anchor": "canFam4", "step": step}
+    adapter = {"type": adapter_type, "uri": DATA, "anchor": "canFam4", "step": step}
     adapter.update(extra or {})
     track = {
         "type": track_type,
@@ -44,13 +44,17 @@ def panagram(track_id, name, adapter_type, step, track_type, extra=None):
 
 
 hub = absolute(json.load(open(sys.argv[1])))
-traits = {"samplesTsvLocation": {"uri": "dogs/traits.tsv", "locationType": "UriLocation"}}
+DATA, PLUGIN = sys.argv[2:4]
+traits = {
+    "samplesTsvLocation": {"uri": f"{DATA}/traits.tsv", "locationType": "UriLocation"}
+}
 config = {
-    "plugins": [
-        {"name": "Panagram", "esmLoc": {"uri": "plugin/dist/jbrowse-plugin-panagram.esm.js"}}
-    ],
+    "plugins": [{"name": "Panagram", "esmUrl": PLUGIN}],
     "assemblies": hub["assemblies"],
-    "aggregateTextSearchAdapters": hub.get("aggregateTextSearchAdapters", []),
+    "aggregateTextSearchAdapters": [
+        {k: v for k, v in a.items() if k != "textSearchAdapterId"}
+        for a in hub.get("aggregateTextSearchAdapters", [])
+    ],
     "tracks": [t for t in hub["tracks"] if t["trackId"] == "canFam4-ncbiRefSeq"]
     + [
         panagram("dog_containment", "Pan-k-mer containment (100 bp)",

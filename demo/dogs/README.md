@@ -27,3 +27,15 @@ plugin's `dist/` to `site/plugin/dist`, serve `site`, and open `dogs.json`.
   k-mers spanning the junction.
 - Only chromosome 13 is indexed, so a k-mer a dog carries on another chromosome
   counts as absent here.
+
+## Hosted
+
+https://jbrowse.org/code/jb2/v5.0.0-beta.21/#config=https%3A%2F%2Fjbrowse.org%2Fdemos%2Fpanagram_rspo2%2Fconfig.json
+
+The hosted config is jbrowse-components' `demos/panagram_rspo2/config.json`,
+deployed with its `scripts/deploy-demo.sh`. It is `config.py`'s output with
+`DATA_URL=https://jbrowse.org/demos/panagram_rspo2/data` and the plugin pinned
+to a `pnpm betabuild` hash, plus a default session and each containment
+display's `rows` (the order and tree of a cluster run, colored by genotype). The
+data under `demos/panagram_rspo2/data` is `site/dogs` with `samples.tsv` cut to
+its `name`, `id` and `anchor` columns.

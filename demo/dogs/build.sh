@@ -83,5 +83,5 @@ cp -r idx/anchor/canFam4 site/dogs/anchor/
 cp idx/samples.tsv site/dogs/
 python3 "$HERE/traits.py" genotypes.tsv > site/dogs/traits.tsv
 curl -sSf -m 60 https://jbrowse.org/ucsc/canFam4/config.json -o canFam4.hub.json
-python3 "$HERE/config.py" canFam4.hub.json > site/dogs.json
+python3 "$HERE/config.py" canFam4.hub.json "${DATA_URL:-dogs}" "${PLUGIN_URL:-plugin/dist/jbrowse-plugin-panagram.esm.js}" > site/dogs.json
 echo "built $WORK/site"
