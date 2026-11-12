@@ -1,10 +1,12 @@
 import { SimpleFeature } from '@jbrowse/core/util'
 import { ObservableCreate } from '@jbrowse/core/util/rxjs'
+import { getSamplesTsvSources } from '@jbrowse/core/util/samplesTsv'
 
 import PanagramBitmapAdapter from '../PanagramBitmapAdapter'
 import { containmentRaw } from '../panagramIndex'
 
 import type { PanagramOptions } from '../PanagramBitmapAdapter'
+import type { BaseOptions } from '@jbrowse/core/data_adapters/BaseAdapter'
 import type { Feature, Region } from '@jbrowse/core/util'
 
 const EMPTY_RAW = {
@@ -15,23 +17,36 @@ const EMPTY_RAW = {
 }
 
 export default class PanagramContainmentAdapter extends PanagramBitmapAdapter {
-  private async wantedGenomes(opts: PanagramOptions) {
+  public async getSourcesAndWarnings(opts?: BaseOptions) {
     const { layout } = await this.setup(opts)
-    const wanted = opts.sources?.length
-      ? new Set(opts.sources.map(s => s.name))
-      : undefined
-    return layout.genomes
-      .map((name, index) => ({ name, index }))
-      .filter(({ name }) => !wanted || wanted.has(name))
+    const { sources, warnings } = await getSamplesTsvSources({
+      location: this.getConf('samplesTsvLocation'),
+      names: layout.genomes,
+      namesLabel: 'the Panagram index',
+      pluginManager: this.pluginManager,
+      opts,
+    })
+    return {
+      sources: sources.map(row => ({ ...row, source: row.name })),
+      warnings,
+    }
   }
 
-  public async getSources(_regions: Region[]) {
-    const { layout } = await this.setup()
-    return layout.genomes.map((name, index) => ({
-      name,
-      source: name,
-      anchor: index === layout.anchorIndex,
-    }))
+  public async getSources(_regions: Region[], opts?: BaseOptions) {
+    return (await this.getSourcesAndWarnings(opts)).sources
+  }
+
+  private async wantedGenomes(opts: PanagramOptions) {
+    const { layout } = await this.setup(opts)
+    const wanted = new Set(
+      (opts.sources?.length
+        ? opts.sources
+        : (await this.getSourcesAndWarnings(opts)).sources
+      ).map(s => s.name),
+    )
+    return layout.genomes
+      .map((name, index) => ({ name, index }))
+      .filter(({ name }) => wanted.has(name))
   }
 
   public async getValueDomain(): Promise<[number, number]> {

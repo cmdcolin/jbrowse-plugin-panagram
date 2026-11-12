@@ -49,6 +49,15 @@ The introgression caller's BED output loads as an ordinary BED track. The
 index's `gene.bed.gz` is not BED past its fourth column: its fifth and sixth are
 k-mer counts, which a BED reader would take as score and strand.
 
+## Traits per genome
+
+`PanagramContainmentAdapter` takes the same `samplesTsvLocation` as a VCF or
+multi-wiggle track: a tab-separated table whose first column is the genome name
+as `samples.tsv` spells it, and whose other columns (`furnishings`, `elevation`,
+...) become attributes of that genome's row. The rows can then be colored,
+sorted and filtered by them, beside the cluster tree. The table also narrows the
+track to the genomes it lists, with a warning naming the ones it leaves out.
+
 ## Limits
 
 - A view reads at most `fetchSizeLimit` bytes of uncompressed bitmap (20 MB by

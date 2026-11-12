@@ -1,5 +1,6 @@
 import Plugin from '@jbrowse/core/Plugin'
 import AdapterType from '@jbrowse/core/pluggableElementTypes/AdapterType'
+import { samplesTsvAdapterConfigSchemaFields } from '@jbrowse/core/util/samplesTsv'
 
 import { version } from '../package.json'
 import { panagramConfigSchema } from './configSchema'
@@ -16,7 +17,10 @@ export default class PanagramPlugin extends Plugin {
         new AdapterType({
           name: 'PanagramContainmentAdapter',
           displayName: 'Panagram pan-k-mer containment',
-          configSchema: panagramConfigSchema('PanagramContainmentAdapter'),
+          configSchema: panagramConfigSchema(
+            'PanagramContainmentAdapter',
+            samplesTsvAdapterConfigSchemaFields,
+          ),
           adapterCapabilities: ['hasResolution'],
           getAdapterClass: () =>
             import('./PanagramContainmentAdapter/PanagramContainmentAdapter').then(

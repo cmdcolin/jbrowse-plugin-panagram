@@ -37,10 +37,14 @@ function fileSlot(uri: string, description: string) {
  * in: `anchor/<anchor>/bitmap.100.gz` and its `.gzi`, `anchor/<anchor>/chrs.tsv`
  * and `samples.tsv`.
  */
-export function panagramConfigSchema(name: string) {
+export function panagramConfigSchema(
+  name: string,
+  extraSlots: Record<string, ConfigSlotDefinition> = {},
+) {
   return ConfigurationSchema(
     name,
     {
+      ...extraSlots,
       bitmapLocation: fileSlot(
         '/path/to/index/anchor/GENOME/bitmap.100.gz',
         "the anchor genome's pan-k-mer bitmap, one bit per genome at every `step` bp",

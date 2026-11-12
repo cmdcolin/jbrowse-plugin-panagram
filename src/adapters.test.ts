@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
+import { samplesTsvAdapterConfigSchemaFields } from '@jbrowse/core/util/samplesTsv'
 import { firstValueFrom, toArray } from 'rxjs'
 
 import PanagramContainmentAdapter from './PanagramContainmentAdapter/PanagramContainmentAdapter'
@@ -29,13 +30,15 @@ function local(file: string) {
 }
 
 function config(name: string, extra: Record<string, unknown> = {}) {
-  return panagramConfigSchema(name).create({
-    bitmapLocation: local('bitmap.100.gz'),
-    gziLocation: local('bitmap.100.gzi'),
-    chrsLocation: local('chrs.tsv'),
-    samplesLocation: local('samples.tsv'),
-    ...extra,
-  })
+  return panagramConfigSchema(name, samplesTsvAdapterConfigSchemaFields).create(
+    {
+      bitmapLocation: local('bitmap.100.gz'),
+      gziLocation: local('bitmap.100.gzi'),
+      chrsLocation: local('chrs.tsv'),
+      samplesLocation: local('samples.tsv'),
+      ...extra,
+    },
+  )
 }
 
 const REF = 'NC_000913.3'
@@ -118,4 +121,29 @@ test('uri and anchor fill in every file location', () => {
   )
   expect(snap).toContain('https://example.org/idx/anchor/ecoli_k12/chrs.tsv')
   expect(snap).toContain('https://example.org/idx/samples.tsv')
+})
+
+test('samplesTsvLocation attaches traits and keeps the genomes it lists', async () => {
+  const adapter = new PanagramContainmentAdapter(
+    config('PanagramContainmentAdapter', {
+      samplesTsvLocation: local('traits.tsv'),
+    }),
+  )
+  const { sources, warnings } = await adapter.getSourcesAndWarnings()
+  expect(sources.map(s => [s.name, s.genus])).toEqual([
+    ['ecoli_k12', 'Escherichia'],
+    ['ecoli', 'Escherichia'],
+    ['shigella', 'Shigella'],
+    ['salmonella', 'Salmonella'],
+  ])
+  expect(warnings.join()).toContain('klebsiella')
+  const perSource = await adapter.getMultiSourceFeatureArraysMulti([region], {
+    bpPerPx: 1000,
+  })
+  expect(perSource.map(s => s.source).sort()).toEqual([
+    'ecoli',
+    'ecoli_k12',
+    'salmonella',
+    'shigella',
+  ])
 })
