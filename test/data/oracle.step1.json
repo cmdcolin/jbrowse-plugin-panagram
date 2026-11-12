@@ -1,0 +1,111 @@
+{
+  "genomes": ["ecoli_k12", "ecoli", "klebsiella", "salmonella", "shigella"],
+  "binWidth": 64,
+  "bins": [
+    {
+      "start": 100032,
+      "end": 100096,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.765625, 0.0, 0.0, 0.296875],
+      "multiplicity": 2.0625
+    },
+    {
+      "start": 100096,
+      "end": 100160,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.390625, 0.0, 0.046875, 0.390625],
+      "multiplicity": 1.828125
+    },
+    {
+      "start": 100160,
+      "end": 100224,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.671875, 0.0, 0.0, 0.40625],
+      "multiplicity": 2.078125
+    },
+    {
+      "start": 100224,
+      "end": 100288,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0, 0.0, 1.0],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 100288,
+      "end": 100352,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.890625, 0.0625, 0.0, 0.890625],
+      "multiplicity": 2.84375
+    },
+    {
+      "start": 100352,
+      "end": 100416,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.703125, 0.125, 0.0, 0.703125],
+      "multiplicity": 2.53125
+    },
+    {
+      "start": 100416,
+      "end": 100480,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.75, 0.0, 0.0, 0.65625],
+      "multiplicity": 2.40625
+    },
+    {
+      "start": 100480,
+      "end": 100544,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0, 0.0, 1.0],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 100544,
+      "end": 100608,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0, 0.0, 1.0],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 100608,
+      "end": 100672,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0, 0.0, 1.0],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 100672,
+      "end": 100736,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.59375, 0.0, 0.0, 0.671875],
+      "multiplicity": 2.265625
+    },
+    {
+      "start": 100736,
+      "end": 100800,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0625, 0.5, 1.0],
+      "multiplicity": 3.5625
+    },
+    {
+      "start": 100800,
+      "end": 100864,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.671875, 0.140625, 0.296875, 1.0],
+      "multiplicity": 3.109375
+    },
+    {
+      "start": 100864,
+      "end": 100928,
+      "anchorPositions": 64,
+      "containment": [1.0, 1.0, 0.0, 0.265625, 0.9375],
+      "multiplicity": 3.203125
+    },
+    {
+      "start": 100928,
+      "end": 100992,
+      "anchorPositions": 64,
+      "containment": [1.0, 0.671875, 0.140625, 0.0, 0.734375],
+      "multiplicity": 2.546875
+    }
+  ]
+}

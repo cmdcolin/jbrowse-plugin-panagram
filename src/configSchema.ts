@@ -2,24 +2,37 @@ import { ConfigurationSchema } from '@jbrowse/core/configuration'
 
 import type { ConfigSlotDefinition } from '@jbrowse/core/configuration'
 
-function indexLocations(root: string, anchor: string, baseUri: unknown) {
+function indexLocations(
+  root: string,
+  anchor: string,
+  step: number,
+  baseUri: unknown,
+) {
   const location = (path: string) => ({
     uri: `${root}/${path}`,
     baseUri,
     locationType: 'UriLocation',
   })
   return {
-    bitmapLocation: location(`anchor/${anchor}/bitmap.100.gz`),
-    gziLocation: location(`anchor/${anchor}/bitmap.100.gzi`),
+    bitmapLocation: location(`anchor/${anchor}/bitmap.${step}.gz`),
+    gziLocation: location(`anchor/${anchor}/bitmap.${step}.gzi`),
     chrsLocation: location(`anchor/${anchor}/chrs.tsv`),
     samplesLocation: location('samples.tsv'),
   }
 }
 
 export function expandIndexUri(snap: Record<string, unknown>) {
-  const { uri, baseUri, anchor } = snap
+  const { uri, baseUri, anchor, step = 100 } = snap
   return typeof uri === 'string' && typeof anchor === 'string' && anchor
-    ? { ...snap, ...indexLocations(uri.replace(/\/$/, ''), anchor, baseUri) }
+    ? {
+        ...snap,
+        ...indexLocations(
+          uri.replace(/\/$/, ''),
+          anchor,
+          Number(step),
+          baseUri,
+        ),
+      }
     : snap
 }
 
@@ -34,8 +47,9 @@ function fileSlot(uri: string, description: string) {
 /**
  * The slots both Panagram adapters read. Either name each file, or give `uri`
  * (the index directory `panagram index` wrote) and `anchor`, which fill them
- * in: `anchor/<anchor>/bitmap.100.gz` and its `.gzi`, `anchor/<anchor>/chrs.tsv`
- * and `samples.tsv`.
+ * in: `anchor/<anchor>/bitmap.<step>.gz` and its `.gzi`,
+ * `anchor/<anchor>/chrs.tsv` and `samples.tsv`. `step: 1` reads the per-base
+ * bitmap.
  */
 export function panagramConfigSchema(
   name: string,

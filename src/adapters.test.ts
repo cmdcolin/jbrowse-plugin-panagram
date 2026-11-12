@@ -147,3 +147,39 @@ test('samplesTsvLocation attaches traits and keeps the genomes it lists', async 
     'shigella',
   ])
 })
+
+test('step 1 points the uri shorthand at the per-base bitmap', () => {
+  const snap = JSON.stringify(
+    panagramConfigSchema('PanagramContainmentAdapter').create({
+      uri: 'https://example.org/idx',
+      anchor: 'canFam4',
+      step: 1,
+    }),
+  )
+  expect(snap).toContain('https://example.org/idx/anchor/canFam4/bitmap.1.gz')
+  expect(snap).toContain('https://example.org/idx/anchor/canFam4/bitmap.1.gzi')
+})
+
+test('the per-base bitmap at step 1 matches Panagram per 64 bp bin', async () => {
+  const step1 = JSON.parse(
+    readFileSync(path.join(DATA, 'oracle.step1.json'), 'utf8'),
+  ) as { bins: OracleBin[] }
+  const adapter = new PanagramContainmentAdapter(
+    config('PanagramContainmentAdapter', {
+      bitmapLocation: local('bitmap.1.gz'),
+      gziLocation: local('bitmap.1.gzi'),
+      step: 1,
+    }),
+  )
+  const perSource = await adapter.getMultiSourceFeatureArraysMulti(
+    [{ refName: REF, start: 100_032, end: 100_992, assemblyName: 'k12' }],
+    { bpPerPx: 64 },
+  )
+  for (const [genome, { raws }] of perSource.entries()) {
+    const raw = raws[0]!
+    expect([...raw.starts]).toEqual(step1.bins.map(b => b.start))
+    for (const [i, bin] of step1.bins.entries()) {
+      expect(raw.scores[i]).toBeCloseTo(bin.containment[genome]!, 5)
+    }
+  }
+})
