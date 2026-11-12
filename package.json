@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "description": "JBrowse 2 tracks read straight from a Panagram index: per-genome pan-k-mer containment along an anchor genome, and pan-k-mer multiplicity",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cmdcolin/jbrowse-plugin-panagram.git"
+  },
   "keywords": [
     "jbrowse",
     "jbrowse2",

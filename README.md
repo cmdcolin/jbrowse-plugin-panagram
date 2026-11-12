@@ -9,10 +9,36 @@ JBrowse 2 tracks read straight from a
 - `PanagramMultiplicityAdapter`: the mean number of genomes sharing each of the
   anchor's k-mers in a bin.
 
-Both read the anchor's `bitmap.100.gz` through its `.gzi`, one bit per genome
-every 100 bp, and bin it to the zoom. Bins are 100 bp times a power of two,
-aligned to the chromosome, so a bin's value does not depend on where the view
-starts.
+Both read the anchor's `bitmap.100.gz` (or, with `step: 1`, the per-base
+`bitmap.1.gz`) through its `.gzi`, one bit per genome per entry, and bin it to
+the zoom. Bins are the step times a power of two, aligned to the chromosome, so
+a bin's value does not depend on where the view starts.
+
+![RSPO2 in twelve dog haplotypes](img/rspo2.png)
+
+[Open this demo](https://jbrowse.org/code/jb2/v5.0.0-beta.21/#config=https%3A%2F%2Fjbrowse.org%2Fdemos%2Fpanagram_rspo2%2Fconfig.json):
+chromosome 13 of the six dogs assembled for the Panagram paper, anchored on
+canFam4. Above, the whole of RSPO2 at 100 bp; below, its 3' UTR per base. Rows
+are clustered and colored by whether the haplotype carries an insertion in the
+3' UTR, where the furnishings allele lies; the four carriers lack the anchor's
+k-mers over its junction. [demo/dogs](demo/dogs/README.md) builds it.
+
+## Install
+
+Until it is on npm, load the latest build by URL:
+
+```json
+{
+  "plugins": [
+    {
+      "name": "Panagram",
+      "esmUrl": "https://jbrowse.org/demos/panagram/jbrowse-plugin-panagram.esm.js"
+    }
+  ]
+}
+```
+
+`pnpm betabuild` publishes that URL and a pinned `<hash>/` copy beside it.
 
 ## Config
 
