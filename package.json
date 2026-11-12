@@ -29,7 +29,8 @@
     "lint": "eslint --report-unused-disable-directives --max-warnings 0",
     "test": "vitest run",
     "check-host-floor": "node scripts/check-host-floor.mjs",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "betabuild": "node scripts/betabuild.mjs"
   },
   "dependencies": {
     "@gmod/bgzf-filehandle": "^6.8.4",
