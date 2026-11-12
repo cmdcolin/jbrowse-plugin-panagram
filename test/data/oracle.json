@@ -1,0 +1,104 @@
+{
+  "genomes": ["ecoli_k12", "ecoli", "klebsiella", "salmonella", "shigella"],
+  "binWidth": 800,
+  "bins": [
+    {
+      "start": 99200,
+      "end": 100000,
+      "anchorPositions": 8,
+      "containment": [1.0, 1.0, 0.125, 0.0, 0.875],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 100000,
+      "end": 100800,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.75, 0.0, 0.0, 0.75],
+      "multiplicity": 2.5
+    },
+    {
+      "start": 100800,
+      "end": 101600,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.875, 0.0, 0.25, 0.75],
+      "multiplicity": 2.875
+    },
+    {
+      "start": 101600,
+      "end": 102400,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.625, 0.0, 0.0, 0.625],
+      "multiplicity": 2.25
+    },
+    {
+      "start": 102400,
+      "end": 103200,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.875, 0.0, 0.0, 0.75],
+      "multiplicity": 2.625
+    },
+    {
+      "start": 103200,
+      "end": 104000,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.875, 0.0, 0.125, 0.75],
+      "multiplicity": 2.75
+    },
+    {
+      "start": 104000,
+      "end": 104800,
+      "anchorPositions": 8,
+      "containment": [1.0, 1.0, 0.0, 0.125, 0.875],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 104800,
+      "end": 105600,
+      "anchorPositions": 8,
+      "containment": [1.0, 1.0, 0.0, 0.125, 0.875],
+      "multiplicity": 3.0
+    },
+    {
+      "start": 105600,
+      "end": 106400,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.875, 0.125, 0.125, 0.75],
+      "multiplicity": 2.875
+    },
+    {
+      "start": 106400,
+      "end": 107200,
+      "anchorPositions": 8,
+      "containment": [1.0, 1.0, 0.25, 0.375, 0.875],
+      "multiplicity": 3.5
+    },
+    {
+      "start": 107200,
+      "end": 108000,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.75, 0.125, 0.25, 0.75],
+      "multiplicity": 2.875
+    },
+    {
+      "start": 108000,
+      "end": 108800,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.75, 0.0, 0.0, 1.0],
+      "multiplicity": 2.75
+    },
+    {
+      "start": 108800,
+      "end": 109600,
+      "anchorPositions": 8,
+      "containment": [1.0, 1.0, 0.25, 0.0, 0.875],
+      "multiplicity": 3.125
+    },
+    {
+      "start": 109600,
+      "end": 110400,
+      "anchorPositions": 8,
+      "containment": [1.0, 0.875, 0.125, 0.125, 0.75],
+      "multiplicity": 2.875
+    }
+  ]
+}

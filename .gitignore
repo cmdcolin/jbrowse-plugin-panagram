@@ -1,0 +1,15 @@
+logs
+*.log
+node_modules
+dist/
+*.tsbuildinfo
+.npm
+.eslintcache
+*.tgz
+.env
+meta.json
+test-screenshots/
+.vscode
+# Claude Code's scratch and worktrees: untracked but not ignored, they leave
+# the tree unclean, and `pnpm version` refuses to run on one
+.claude/

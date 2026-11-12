@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@jbrowse/core@5.0.0-beta.21'
+  - '@jbrowse/display-kit@5.0.0-beta.21'
+  - '@jbrowse/render-core@5.0.0-beta.21'
+  - '@jbrowse/display-ui@5.0.0-beta.21'
+  - '@jbrowse/add-track-core@5.0.0-beta.21'

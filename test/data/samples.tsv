@@ -1,0 +1,6 @@
+name	id	anchor
+ecoli_k12	0	True
+ecoli	1	False
+klebsiella	2	False
+salmonella	3	False
+shigella	4	False
