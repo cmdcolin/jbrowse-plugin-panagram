@@ -19,6 +19,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src"],
-  "exclude": ["**/dist/", "src/**/*.test.ts", "src/**/*.test.tsx"]
+  "include": ["src", "test"],
+  "exclude": ["**/dist/"]
 }
