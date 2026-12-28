@@ -7,3 +7,4 @@ minimumReleaseAgeExclude:
   - '@jbrowse/render-core@5.0.0-beta.21'
   - '@jbrowse/display-ui@5.0.0-beta.21'
   - '@jbrowse/add-track-core@5.0.0-beta.21'
+  - '@gmod/bgzf-filehandle@6.8.7'

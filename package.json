@@ -37,7 +37,7 @@
     "betabuild": "node scripts/betabuild.mjs"
   },
   "dependencies": {
-    "@gmod/bgzf-filehandle": "^6.8.4",
+    "@gmod/bgzf-filehandle": "^6.8.7",
     "@jbrowse/core": "5.0.0-beta.21"
   },
   "devDependencies": {
